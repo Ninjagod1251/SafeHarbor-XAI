@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ClinicalDocument xmlns="urn:hl7-org:v3">
+  <effectiveTime value="20261101"/>
+  <recordTarget>
+    <patientRole>
+      <id nullFlavor="NI"/>
+      <addr use="HP">
+        <state>Texas</state>
+        <postalCode>000</postalCode>
+      </addr>
+      <patient>
+        <administrativeGenderCode code="F"/>
+        <birthTime value="1975"/>
+      </patient>
+    </patientRole>
+  </recordTarget>
+  <component>
+    <structuredBody>
+      <component>
+        <section>
+          <code code="11450-4"/>
+          <title>Problems</title>
+          <entry>
+            <act>
+              <entryRelationship>
+                <observation>
+                  <value displayName="Type 2 diabetes"/>
+                </observation>
+              </entryRelationship>
+            </act>
+          </entry>
+        </section>
+      </component>
+      <component>
+        <section>
+          <code code="46240-8"/>
+          <title>Encounters</title>
+          <entry>
+            <encounter>
+              <effectiveTime>
+                <low value="2025"/>
+              </effectiveTime>
+            </encounter>
+          </entry>
+        </section>
+      </component>
+    </structuredBody>
+  </component>
+</ClinicalDocument>

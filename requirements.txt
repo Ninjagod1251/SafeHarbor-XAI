@@ -1,0 +1,6 @@
+lxml>=5
+flask>=3
+pytest>=8
+# LLM explanations (optional: without a key the app uses a fixed template)
+anthropic>=0.40
+openai>=1.50

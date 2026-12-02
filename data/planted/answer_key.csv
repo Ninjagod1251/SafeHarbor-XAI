@@ -1,0 +1,34 @@
+patient,field,value,rule,allowed,note
+p_planted01,mrn,planted01,hipaa_mrn,removed,"The proposal's example: John Smith, 94"
+p_planted01,name,John Smith,hipaa_names,removed,"The proposal's example: John Smith, 94"
+p_planted01,phone,714-555-0123,hipaa_phone,removed,"The proposal's example: John Smith, 94"
+p_planted01,zip,92831,hipaa_zip3,928,"The proposal's example: John Smith, 94"
+p_planted01,birth_date,1932-04-15,hipaa_dates,removed,"The proposal's example: John Smith, 94"
+p_planted01,birth_date,1932-04-15,hipaa_age_90,removed,"The proposal's example: John Smith, 94"
+p_planted01,age,94,hipaa_age_90,90+,"The proposal's example: John Smith, 94"
+p_planted02,mrn,planted02,hipaa_mrn,removed,"Restricted ZIP (036), street, city, email, visit dates"
+p_planted02,name,Jane Doe,hipaa_names,removed,"Restricted ZIP (036), street, city, email, visit dates"
+p_planted02,street,9 Elm St,hipaa_geo,removed,"Restricted ZIP (036), street, city, email, visit dates"
+p_planted02,city,Claremont,hipaa_geo,removed,"Restricted ZIP (036), street, city, email, visit dates"
+p_planted02,zip,03601,hipaa_zip3,000,"Restricted ZIP (036), street, city, email, visit dates"
+p_planted02,email,jane.doe@example.com,hipaa_email,removed,"Restricted ZIP (036), street, city, email, visit dates"
+p_planted02,birth_date,1980-06-30,hipaa_dates,1980,"Restricted ZIP (036), street, city, email, visit dates"
+p_planted02,encounter_date,2026-03-02,hipaa_dates,2026,"Restricted ZIP (036), street, city, email, visit dates"
+p_planted02,encounter_date,2026-09-15,hipaa_dates,2026,"Restricted ZIP (036), street, city, email, visit dates"
+p_planted03,mrn,planted03,hipaa_mrn,removed,Near-miss: age 89 must NOT get the 90+ rule
+p_planted03,name,Alex Rivera,hipaa_names,removed,Near-miss: age 89 must NOT get the 90+ rule
+p_planted03,zip,92612,hipaa_zip3,926,Near-miss: age 89 must NOT get the 90+ rule
+p_planted03,birth_date,1937-01-10,hipaa_dates,1937,Near-miss: age 89 must NOT get the 90+ rule
+p_planted04,mrn,planted04,hipaa_mrn,removed,Boundary: turned 90 the day before the record
+p_planted04,name,Maria Chen,hipaa_names,removed,Boundary: turned 90 the day before the record
+p_planted04,zip,90210,hipaa_zip3,902,Boundary: turned 90 the day before the record
+p_planted04,birth_date,1936-10-31,hipaa_dates,removed,Boundary: turned 90 the day before the record
+p_planted04,birth_date,1936-10-31,hipaa_age_90,removed,Boundary: turned 90 the day before the record
+p_planted04,age,90,hipaa_age_90,90+,Boundary: turned 90 the day before the record
+p_planted05,mrn,planted05,hipaa_mrn,removed,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"
+p_planted05,ssn,999-12-3456,hipaa_ssn,removed,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"
+p_planted05,other_id,INS-778812,hipaa_other_id,removed,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"
+p_planted05,name,Pat Lee,hipaa_names,removed,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"
+p_planted05,fax,714-555-0199,hipaa_fax,removed,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"
+p_planted05,url,https://patlee.example.com,hipaa_url,removed,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"
+p_planted05,telecom_sip,pat@voip.example,review,,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"

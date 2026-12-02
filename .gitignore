@@ -1,0 +1,17 @@
+# generated data (regenerate with data/generate_sample.sh)
+data/raw/
+data/*.jar
+reports/
+
+# build output and dependencies
+app/web/node_modules/
+app/web/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# secrets and OS files
+.env
+.DS_Store

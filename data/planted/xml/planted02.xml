@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ClinicalDocument xmlns="urn:hl7-org:v3">
+  <effectiveTime value="20261101"/>
+  <recordTarget>
+    <patientRole>
+      <id root="2.16.840.1.113883.19.5" extension="planted02"/>
+      <addr use="HP">
+        <streetAddressLine>9 Elm St</streetAddressLine>
+        <city>Claremont</city>
+        <state>New Hampshire</state>
+        <postalCode>03601</postalCode>
+      </addr>
+      <telecom value="mailto:jane.doe@example.com"/>
+      <patient>
+        <name>
+          <given>Jane</given>
+          <family>Doe</family>
+        </name>
+        <administrativeGenderCode code="F"/>
+        <birthTime value="19800630"/>
+      </patient>
+    </patientRole>
+  </recordTarget>
+  <component>
+    <structuredBody>
+      <component>
+        <section>
+          <code code="11450-4"/>
+          <title>Problems</title>
+          <entry>
+            <act>
+              <entryRelationship>
+                <observation>
+                  <value displayName="Asthma"/>
+                </observation>
+              </entryRelationship>
+            </act>
+          </entry>
+        </section>
+      </component>
+      <component>
+        <section>
+          <code code="46240-8"/>
+          <title>Encounters</title>
+          <entry>
+            <encounter>
+              <effectiveTime>
+                <low value="20260302"/>
+              </effectiveTime>
+            </encounter>
+          </entry>
+          <entry>
+            <encounter>
+              <effectiveTime>
+                <low value="20260915"/>
+              </effectiveTime>
+            </encounter>
+          </entry>
+        </section>
+      </component>
+    </structuredBody>
+  </component>
+</ClinicalDocument>
