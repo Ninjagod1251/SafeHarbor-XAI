@@ -51,6 +51,8 @@ you change a format.
 
 ## What's done and what's next
 
+**Presentation:** draft slides and speaker notes are in [`docs/presentation/`](docs/presentation/).
+
 Everything runs end to end today. On the generated sample (1,101 Synthea
 patients) the knowledge base finds 27,022 violations in under 3 seconds. On the 6
 planted records it matches all 33 hand-written answers.
