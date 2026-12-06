@@ -1,4 +1,4 @@
-"""Planted test records + answer key.  Owner: data person.
+"""Planted test records + answer key.  Owner: Spencer
 
 Each record below is a small C-CDA file with violations we put there on
 purpose. `expected` is written by hand from the regulation -- NOT copied from
@@ -86,6 +86,125 @@ PLANTED = [
          doc="2026-11-01", birth="1975", gender="F", state="Texas", zip="000",
          diagnoses=["Type 2 diabetes"], encounters=["2025"],
          expected=[]),
+
+    dict(id="planted07", note="birth year, phone and SSN",
+         doc="2026-11-01", name="George Wilson", birth="1978-04-12",
+         gender="M", state="California", zip="928", ssn="222-33-4444",
+         telecom=["tel:714-555-0202"],
+         expected=[
+             ("mrn", "planted07", "hipaa_mrn", "removed"),
+             ("name", "George Wilson", "hipaa_names", "removed"),
+             ("birth_date", "1978-04-12", "hipaa_dates", "1978"),
+             ("phone", "714-555-0202", "hipaa_phone", "removed"),
+             ("ssn", "222-33-4444", "hipaa_ssn", "removed")]),
+
+    dict(id="planted08", note="birthday year, email and URL",
+         doc="2026-11-01", name="Rachel Adams", birth="1989-08-19",
+         gender="F", state="Texas", zip="750",
+         telecom=["mailto:rachel.adams@example.org", "https://rachel.adams.org"],
+         expected=[
+             ("mrn", "planted08", "hipaa_mrn", "removed"),
+             ("name", "Rachel Adams", "hipaa_names", "removed"),
+             ("birth_date", "1989-08-19", "hipaa_dates", "1989"),
+             ("email", "rachel.adams@example.org", "hipaa_email", "removed"),
+             ("url", "https://rachel.adams.org", "hipaa_url", "removed")]),
+
+    dict(id="planted09", note="Second other id",
+         doc="2026-11-01", name="Clark Kent", birth="1965", gender="M", state="Florida",
+         zip="331", other_id="INS-556677",
+         expected=[
+             ("mrn", "planted09", "hipaa_mrn", "removed"),
+             ("name", "Clark Kent", "hipaa_names", "removed"),
+             ("other_id", "INS-556677", "hipaa_other_id", "removed")]),
+
+    dict(id="planted10", note="mrn, name, and birth year",
+         doc="2026-11-01", name="Angela Martin", birth="1991-03-22", gender="F",
+         state="Nevada", zip="895",
+         expected=[
+             ("mrn", "planted10", "hipaa_mrn", "removed"),
+             ("name", "Angela Martin", "hipaa_names", "removed"),
+             ("birth_date", "1991-03-22", "hipaa_dates", "1991")]),
+
+    dict(id="planted11", note="Second restricted ZIP prefix (102)",
+         doc="2026-11-01", name="Edward Cullen", birth="1982-06-11", gender="M",
+         state="New York", zip="10242",
+         expected=[
+             ("mrn", "planted11", "hipaa_mrn", "removed"),
+             ("name", "Edward Cullen", "hipaa_names", "removed"),
+             ("zip", "10242", "hipaa_zip3", "000"),
+             ("birth_date", "1982-06-11", "hipaa_dates", "1982")]),
+
+    dict(id="planted12", note="ZIP and birth year",
+         doc="2026-11-01", name="Laura Croft", birth="1972-09-17", gender="F", 
+         state="California", zip="92840",
+         expected=[
+             ("mrn", "planted12", "hipaa_mrn", "removed"),
+             ("name", "Laura Croft", "hipaa_names", "removed"),
+             ("zip", "92840", "hipaa_zip3", "928"),
+             ("birth_date", "1972-09-17", "hipaa_dates", "1972")]),
+
+    dict(id="planted13", note="age 90+",
+         doc="2026-11-01", name="Margaret Thatcher", birth="1925-10-13",
+         gender="F", state="California", zip="902",
+         expected=[
+             ("mrn", "planted13", "hipaa_mrn", "removed"),
+             ("name", "Margaret Thatcher", "hipaa_names", "removed"),
+             ("birth_date", "1925-10-13", "hipaa_dates", "removed"),
+             ("birth_date", "1925-10-13", "hipaa_age_90", "removed"),
+             ("age", "98", "hipaa_age_90", "90+")]),
+
+    dict(id="planted14", note="street, city, and ZIP",
+         doc="2026-11-01", name="Peter Anderson", birth="1987", gender="M",
+         street="77 Maple Road", city="Columbus", state="Ohio", zip="43004",
+         expected=[
+             ("mrn", "planted14", "hipaa_mrn", "removed"),
+             ("name", "Peter Anderson", "hipaa_names", "removed"),
+             ("street", "77 Maple Road", "hipaa_geo", "removed"),
+             ("city", "Columbus", "hipaa_geo", "removed"),
+             ("zip", "43004", "hipaa_zip3", "430")]),
+
+    dict(id="planted15", note="birth year and encounter dates",
+         doc="2026-11-01", name="Natalie Moore", birth="1994-10-05", gender="F",
+         state="Arizona", zip="850", encounters=["2025-02-11", "2025-02-18"],
+         expected=[
+             ("mrn", "planted15", "hipaa_mrn", "removed"),
+             ("name", "Natalie Moore", "hipaa_names", "removed"),
+             ("birth_date", "1994-10-05", "hipaa_dates", "1994"),
+             ("encounter_date", "2025-02-11", "hipaa_dates", "2025"),
+             ("encounter_date", "2025-02-18", "hipaa_dates", "2025")]),
+
+    dict(id="planted16", note="birth year and fax",
+         doc="2026-11-01", name="Christopher Hall", birth="1988-01-30", gender="M",
+         state="California", zip="928", telecom=["fax:714-555-0303"],
+         expected=[
+             ("mrn", "planted16", "hipaa_mrn", "removed"),
+             ("name", "Christopher Hall", "hipaa_names", "removed"),
+             ("birth_date", "1988-01-30", "hipaa_dates", "1988")
+             ("fax", "714-555-0303", "hipaa_fax", "removed")]),
+
+    dict(id="planted17", note="Near-miss: ordinary telephone is not a fax number",
+         doc="2026-11-01", name="Victor Nelson", birth="1984", gender="M",
+         state="Oregon", zip="972", telecom=["tel:503-555-0404"],
+         expected=[
+             ("mrn", "planted17", "hipaa_mrn", "removed"),
+             ("name", "Victor Nelson", "hipaa_names", "removed"),
+             ("phone", "503-555-0404", "hipaa_phone", "removed")]),
+
+    dict(id="planted18", note="Near-miss: ordinary identifier is not an SSN",
+         doc="2026-11-01", name="Hannah Brooks", birth="1993",
+         gender="F", state="Utah", zip="840",
+         other_id="PATIENT-48291",
+         expected=[
+             ("mrn", "planted18", "hipaa_mrn", "removed"),
+             ("name", "Hannah Brooks", "hipaa_names", "removed")]),
+
+    dict(id="planted19", note="Near-miss: ordinary clinical code is not a other id",
+         doc="2026-11-01", name="Samuel Foster", birth="1979", gender="M", state="Maine",
+         zip="041", diagnoses=["DX-CLINICAL-7392"],
+         expected=[
+             ("mrn", "planted19", "hipaa_mrn", "removed"),
+             ("name", "Samuel Foster", "hipaa_names", "removed")])
+
 ]
 
 

@@ -42,7 +42,7 @@ who can answer them.
 
 | Owner | Files | Presents |
 |---|---|---|
-| **Data and evaluation**: Jiya or Spencer | `safeharbor/ccda.py`, `safeharbor/facts.py`, `data/`, `eval/` | Problem, evaluation |
+| **Data and evaluation**: Spencer | `safeharbor/ccda.py`, `safeharbor/facts.py`, `data/`, `eval/` | Problem, evaluation |
 | **Rules and trace**: Chris | `kb/*.pl`, `safeharbor/engine.py` | Representation and reasoning |
 | **App and LLM**: Jiya or Spencer | `app/`, `safeharbor/llm.py` | Live demo |
 

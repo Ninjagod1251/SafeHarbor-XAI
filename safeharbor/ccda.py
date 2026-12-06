@@ -1,4 +1,4 @@
-"""C-CDA XML (Synthea's export) -> Record.  Owner: data person.
+"""C-CDA XML (Synthea's export) -> Record.  Owner: Spencer
 
 C-CDA is HL7's clinical document format. The parts we read:
 
@@ -31,8 +31,15 @@ NS = {"h": "urn:hl7-org:v3", "sdtc": "urn:hl7-org:sdtc"}
 SSN_OID = "2.16.840.1.113883.4.1"
 PROBLEMS = "11450-4"
 ENCOUNTERS = "46240-8"
+MEDICATIONS = "10160-0"
+PROCEDURES = "47519-4"
+IMMUNIZATIONS = "11369-6"
+RESULTS = "30954-2"
 TELECOM_FIELDS = {"tel": "phone", "fax": "fax", "mailto": "email",
                   "http": "url", "https": "url"}
+DATED_SECTIONS = {MEDICATIONS: "medication_date", PROCEDURES: "procedure_date",
+    IMMUNIZATIONS: "immunization_date", RESULTS: "result_date"}
+
 
 
 def hl7_date(ts: str | None) -> str | None:
@@ -51,6 +58,25 @@ def as_date(iso: str | None) -> date | None:
 def text(el) -> str:
     return " ".join("".join(el.itertext()).split()) if el is not None else ""
 
+def extract_effective_dates(element) -> list[str]:
+    """Extract dates from effectiveTime elements, including intervals."""
+    dates = []
+    for effective_time in element.iterfind(".//h:effectiveTime", NS):
+        # Point-in-time date
+        value = effective_time.get("value")
+        if value:
+            parsed = hl7_date(value)
+            if parsed:
+                dates.append(parsed)
+
+        # Interval dates
+        for boundary in ("low", "high", "center"):
+            el = effective_time.find(f"h:{boundary}", NS)
+            if el is not None:
+                parsed = hl7_date(el.get("value"))
+                if parsed:
+                    dates.append(parsed)
+    return dates
 
 def parse_ccda(path: str | Path) -> Record:
     path = Path(path)
@@ -139,6 +165,10 @@ def parse_ccda(path: str | Path) -> Record:
                 when = low if low is not None else enc.find("h:effectiveTime", NS)
                 if when is not None:
                     rec.add("encounter_date", hl7_date(when.get("value")))
+        elif code in DATED_SECTIONS:
+            field = DATED_SECTIONS[code]
+            for when in extract_effective_dates(section):
+                rec.add(field, when)
     return rec
 
 
