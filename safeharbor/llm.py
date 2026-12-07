@@ -220,5 +220,3 @@ def explain(finding: dict, provider: str | None = None) -> dict:
         "unsupported": unsupported(text, finding),
         "verification": verification,
     }
-
-

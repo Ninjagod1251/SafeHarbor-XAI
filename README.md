@@ -128,3 +128,89 @@ so you can run the KB without Java. All data here is synthetic.
 This is an educational prototype on synthetic data, not a certified
 compliance tool. Out of scope: free-text notes, identifiers of relatives or
 employers, and Safe Harbor's "no actual knowledge" condition.
+
+## Enhanced Explainability and Faithfulness Verification
+
+The explanation pipeline uses a neuro-symbolic architecture:
+
+1. Prolog detects violations and generates recommended corrections.
+2. The reasoning engine supplies regulatory text and proof traces.
+3. The LLM generates a structured JSON explanation.
+4. A deterministic verifier compares structured claims with Prolog findings.
+5. Invalid responses are rejected and replaced with template explanations.
+6. The React dashboard displays explanations, proof traces and verification results.
+
+### Automated Verification
+
+Seven checks are implemented:
+
+- Field consistency
+- Original value consistency
+- Rule consistency
+- Regulatory citation consistency
+- Recommended correction consistency
+- Explanation presence
+- Numerical consistency
+
+The enhanced numerical checker preserves leading zeros and excludes
+internal trace depth and patient identifiers from numerical evidence.
+
+### Dashboard Enhancements
+
+- Dataset-wide analysis statistics
+- Patient-level findings and review summaries
+- Original and recommended value comparison
+- Separate explanation, Prolog proof and verification tabs
+- LLM provider identification
+- Verification failure reporting
+- Loading and network-error handling
+- Synthetic-data-only disclaimer
+
+### Explanation Evaluation
+
+Run the controlled faithfulness benchmark:
+
+```bash
+python eval/evaluate_faithfulness.py
+```
+
+Results from 13 manually constructed candidate responses:
+
+| Metric | Original | Enhanced |
+|---|---:|---:|
+| Precision | 100.00% | 100.00% |
+| Recall | 9.09% | 81.82% |
+| Accuracy | 23.08% | 84.62% |
+| F1-score | 16.67% | 90.00% |
+
+The enhanced checker detected 9 of 11 deliberately incorrect responses,
+compared with 1 of 11 for the original numerical checker.
+
+With Flask running and an LLM provider configured, run:
+
+```bash
+python eval/evaluate_live_explanations.py
+```
+
+Live evaluation using Claude Haiku 5.5 across 10 distinct rules:
+
+- Automated verification passed: 10/10
+- Individual checks passed: 70/70
+- Template fallbacks: 0
+- Correct recommended corrections: 10/10
+
+### Limitations
+
+The controlled benchmark uses a small, manually constructed dataset
+and does not establish real-world hallucination detection rates.
+
+Structural and numerical checks cannot guarantee semantic correctness.
+Incorrect relationships between supported numbers and unsupported
+non-numerical claims may remain undetected. Explanations can also
+omit important reasoning while passing automated checks.
+
+The explanation endpoint assumes that supplied findings originate from
+the reasoning engine; their provenance is not independently verified.
+
+This system is an educational prototype for synthetic data only.
+It is not a certified HIPAA compliance or de-identification tool.

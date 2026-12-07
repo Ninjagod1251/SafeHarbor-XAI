@@ -87,9 +87,50 @@ one object per patient:
   `hipaa_dates` and `hipaa_age_90`); each is its own finding.
 - `trace` lists the successful proof, children before parents; the number is
   the depth. The app indents by it.
-- `POST /api/explain` takes one finding object and returns
-  `{"text", "provider", "unsupported"}`, where `unsupported` lists numbers in
-  the text that appear nowhere in the finding.
+- `POST /api/explain` takes one finding object and returns:
+  - `text`: human-readable explanation.
+  - `provider`: LLM provider/model or template fallback.
+  - `unsupported`: unsupported numbers in the displayed explanation.
+  - `verification`: structured verification results.
+
+### Explanation verification response
+
+```json
+{
+  "text": "Human-readable explanation",
+  "provider": "anthropic:claude-haiku-5-5",
+  "unsupported": [],
+  "verification": {
+    "status": "passed",
+    "passed": true,
+    "checks": {
+      "field": true,
+      "value": true,
+      "rule": true,
+      "citation": true,
+      "allowed": true,
+      "reason_present": true,
+      "numerical": true
+    },
+    "issues": [],
+    "unsupported_numbers": []
+  }
+}
+```
+
+Verification statuses:
+
+- `passed`: structured and numerical checks passed.
+- `failed`: invalid or inconsistent LLM response; template used.
+- `error`: generation or verification failed; template used.
+- `not_run`: template mode selected without LLM verification.
+
+Prolog remains responsible for compliance decisions and corrections.
+Automated verification does not guarantee semantic correctness of
+free-text reasoning.
+
+The original Prolog report format remains unchanged.
+
 
 ## 3. Answer key: planted records → evaluation
 
