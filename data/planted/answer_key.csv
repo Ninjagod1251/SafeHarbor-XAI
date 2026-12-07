@@ -57,7 +57,7 @@ p_planted12,name,Laura Croft,hipaa_names,removed,ZIP and birth year
 p_planted12,zip,92840,hipaa_zip3,928,ZIP and birth year
 p_planted12,birth_date,1972-09-17,hipaa_dates,1972,ZIP and birth year
 p_planted13,mrn,planted13,hipaa_mrn,removed,age 90+
-p_planted13,name,Margaret Ellery,hipaa_names,removed,age 90+
+p_planted13,name,Targaret Mhatcher,hipaa_names,removed,age 90+
 p_planted13,birth_date,1925-10-13,hipaa_dates,removed,age 90+
 p_planted13,birth_date,1925-10-13,hipaa_age_90,removed,age 90+
 p_planted13,age,101,hipaa_age_90,90+,age 90+
