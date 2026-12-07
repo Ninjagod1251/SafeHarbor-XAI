@@ -30,6 +30,14 @@ test(birth_year_alone_still_reveals_90, [nondet, setup(facts([field(p, age, 94),
 test(encounter_keeps_year_even_at_90, [nondet, setup(facts([field(p, age, 94), field(p, encounter_date, '2026-03-02')])),
                                        true(A == '2026')]) :-
     finding(p, encounter_date, '2026-03-02', hipaa_dates, A).
+test(medication_date_keeps_year, [nondet, setup(facts([field(p, medication_date, '2025-05-01')])),
+                                  true(A == '2025')]) :-
+    finding(p, medication_date, '2025-05-01', hipaa_dates, A).
+test(section_dates_are_known_fields, [setup(facts([field(p, medication_date, '2025-05-01'),
+                                                   field(p, procedure_date, '2025-02-01'),
+                                                   field(p, immunization_date, '2025-06-21'),
+                                                   field(p, result_date, '2026-01-09')])), fail]) :-
+    needs_review(p, _, _).
 
 % --- ZIP codes ---------------------------------------------------------------
 test(zip_cut_to_three, [nondet, setup(facts([field(p, zip, '92831')])), true(A == '928')]) :-

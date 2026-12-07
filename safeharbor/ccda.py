@@ -12,10 +12,9 @@ C-CDA is HL7's clinical document format. The parts we read:
                       ethnicGroupCode, languageCommunication
     section 11450-4  (Problems)    diagnosis names
     section 46240-8  (Encounters)  visit dates
-
-TODO (data person): other dated sections (medications, procedures,
-immunizations, results) are not read yet. Every date in them is also a
-Safe Harbor date.
+    sections 10160-0 (Medications), 47519-4 (Procedures),
+             11369-6 (Immunizations), 30954-2 (Results)
+                                    every effectiveTime date in them
 """
 from __future__ import annotations
 
