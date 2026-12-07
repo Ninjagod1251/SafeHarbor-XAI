@@ -144,11 +144,11 @@ PLANTED = [
              ("birth_date", "1972-09-17", "hipaa_dates", "1972")]),
 
     dict(id="planted13", note="age 90+",
-         doc="2026-11-01", name="Margaret Thatcher", birth="1925-10-13",
+         doc="2026-11-01", name="Margaret Ellery", birth="1925-10-13",
          gender="F", state="California", zip="902",
          expected=[
              ("mrn", "planted13", "hipaa_mrn", "removed"),
-             ("name", "Margaret Thatcher", "hipaa_names", "removed"),
+             ("name", "Margaret Ellery", "hipaa_names", "removed"),
              ("birth_date", "1925-10-13", "hipaa_dates", "removed"),
              ("birth_date", "1925-10-13", "hipaa_age_90", "removed"),
              ("age", "101", "hipaa_age_90", "90+")]),
