@@ -22,6 +22,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [form, setForm] = useState(SAMPLE_FORM)
   const [query, setQuery] = useState('')
+  const [resultVersion, setResultVersion] = useState(0)
 
   async function load(request) {
     setBusy(true)
@@ -31,6 +32,8 @@ export default function App() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || res.statusText)
       setPatients(data.patients)
+      setResultVersion(v => v + 1)
+      setQuery('')
       setSelected(data.patients[0]?.patient ?? null)
     } catch (e) {
       setError(String(e.message || e))
@@ -108,7 +111,7 @@ export default function App() {
               ))}
             </ul>
           </aside>
-          {current && <PatientView key={current.patient} report={current} />}
+          {current && <PatientView key={`${current.patient}-${resultVersion}`} report={current} />}
         </section>
       )}
     </div>
@@ -154,16 +157,33 @@ function PatientView({ report }) {
 function FindingRow({ finding }) {
   const [open, setOpen] = useState(false)
   const [explanation, setExplanation] = useState(null)
+  const [explaining, setExplaining] = useState(false)
+  const [explanationError, setExplanationError] = useState('')
 
   async function explain() {
     setOpen(true)
-    setExplanation({ text: 'Asking…' })
-    const res = await fetch('/api/explain', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(finding),
-    })
-    setExplanation(await res.json())
+    setExplaining(true)
+    setExplanation(null)
+    setExplanationError('')
+
+    try {
+      const res = await fetch('/api/explain', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(finding),
+      })
+
+      if (!res.ok) {
+        throw new Error(`Explanation request failed (${res.status})`)
+      }
+
+      setExplanation(await res.json())
+
+    } catch (e) {
+      setExplanationError(String(e.message || e))
+    } finally {
+      setExplaining(false)
+    }
   }
 
   const fix = finding.allowed === 'removed' ? 'remove' : `→ ${finding.allowed}`
@@ -176,7 +196,11 @@ function FindingRow({ finding }) {
         <td className="fix">{fix}</td>
         <td className="actions">
           <button className="small" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Trace'}</button>
-          <button className="small" onClick={explain}>Explain</button>
+          <button className="small"
+                  onClick={explain}
+                  disabled={explaining}>
+            {explaining ? 'Generating...' : 'Explain'}
+          </button>
         </td>
       </tr>
       {open && (
@@ -189,10 +213,28 @@ function FindingRow({ finding }) {
                 return <div key={i} style={{ paddingLeft: depth * 16 }}>{line}</div>
               })}
             </pre>
+            {explaining && (
+              <p className="muted" role="status">
+                Generating explanation...
+              </p>
+            )}
+
+            {explanationError && (
+              <p className="error" role="alert">
+                {explanationError}
+              </p>
+            )}
+
             {explanation && (
               <div className="explanation">
                 <p>{explanation.text}</p>
-                {explanation.provider && <p className="muted">by {explanation.provider}</p>}
+                {explanation.provider && (
+                  <p className="muted">Source: {explanation.provider}</p>
+                )}
+
+                <VerificationPanel
+                  verification={explanation.verification}
+                />
                 {explanation.unsupported?.length > 0 && (
                   <p className="error">
                     Not in the trace or rule text: {explanation.unsupported.join(', ')}
@@ -204,5 +246,73 @@ function FindingRow({ finding }) {
         </tr>
       )}
     </>
+  )
+}
+
+
+function VerificationPanel({ verification }) {
+  if (!verification) return null
+
+  const labels = {
+    field: 'Field consistency',
+    value: 'Original value consistency',
+    rule: 'HIPAA rule consistency',
+    citation: 'Regulatory citation consistency',
+    allowed: 'Recommended correction consistency',
+    reason_present: 'Explanation presence',
+    numerical: 'Numerical consistency',
+  }
+
+  const checks = Object.entries(verification.checks || {})
+  const passed = checks.filter(([, value]) => value === true).length
+
+  const statusLabels = {
+    passed: 'Automated checks passed',
+    failed: 'LLM response rejected - template used',
+    error: 'LLM unavailable - template used',
+    not_run: 'Template mode - LLM checks not run',
+  }
+
+  return (
+    <section className="verification-panel">
+      <h3>Faithfulness verification</h3>
+
+      <div className={`verification-status ${verification.status}`}>
+        {statusLabels[verification.status] || 'Unknown status'}
+      </div>
+
+      {checks.length > 0 && (
+        <>
+          <p className="muted">
+            {passed} of {checks.length} checks passed
+          </p>
+
+          <div className="verification-grid">
+            {checks.map(([key, valid]) => (
+              <div className="verification-item" key={key}>
+                <span>{labels[key] || key}</span>
+
+                <strong className={valid ? 'check-pass' : 'check-fail'}>
+                  {valid ? 'Passed' : 'Failed'}
+                </strong>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {verification.issues?.length > 0 && (
+        <ul className="verification-issues">
+          {verification.issues.map((issue, i) => (
+            <li key={i}>{issue}</li>
+          ))}
+        </ul>
+      )}
+
+      <p className="verification-note">
+        Automated checks assess structural and numerical consistency.
+        They do not guarantee complete semantic correctness.
+      </p>
+    </section>
   )
 }

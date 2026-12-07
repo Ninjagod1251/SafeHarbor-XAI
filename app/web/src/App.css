@@ -57,3 +57,90 @@ td { border-bottom: 1px solid var(--line); padding: 6px; vertical-align: top; }
   .inputs, .results { grid-template-columns: 1fr; }
   .form .grid { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* Faithfulness verification panel */
+
+.verification-panel {
+    margin-top: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 12px;
+}
+
+.verification-panel h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: #172033;
+}
+
+.verification-status {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.verification-status.passed {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.verification-status.failed {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.verification-status.error {
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.verification-status.not_run {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.verification-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.verification-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.check-pass {
+    color: #047857;
+}
+
+.check-fail {
+    color: #b91c1c;
+}
+
+.verification-issues {
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.verification-note {
+    margin-top: 16px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+    .verification-grid {
+        grid-template-columns: 1fr;
+    }
+}
