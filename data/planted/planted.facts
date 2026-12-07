@@ -113,7 +113,7 @@ field(p_planted12, gender, 'F').
 field(p_planted12, age, 54).
 % p_planted13: planted13.xml
 field(p_planted13, mrn, 'planted13').
-field(p_planted13, name, 'Margaret Ellery').
+field(p_planted13, name, 'Targaret Mhatcher').
 field(p_planted13, state, 'California').
 field(p_planted13, zip, '902').
 field(p_planted13, birth_date, '1925-10-13').
