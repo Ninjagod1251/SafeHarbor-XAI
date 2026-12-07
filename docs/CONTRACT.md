@@ -37,7 +37,7 @@ field(p_planted01, age,        94).             % the only integer; computed by 
 | `name` | patient name | removed (A) |
 | `street`, `city`, `county` | address below state level | removed (B) |
 | `zip` | ZIP code | first 3 digits, or `000` for restricted areas (B) |
-| `birth_date`, `encounter_date`, `death_date` | dates tied to the patient | year only; birth date removed entirely at age 90+ (C) |
+| `birth_date`, `encounter_date`, `death_date`, `medication_date`, `procedure_date`, `immunization_date`, `result_date` | dates tied to the patient | year only; birth date removed entirely at age 90+ (C) |
 | `age` | age in years | `90+` when over 89 (C) |
 | `phone`, `fax`, `email`, `url` | contact details | removed (D, E, F, N) |
 | `ssn` | Social Security number | removed (G) |

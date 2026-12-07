@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ClinicalDocument xmlns="urn:hl7-org:v3">
+  <effectiveTime value="20261101"/>
+  <recordTarget>
+    <patientRole>
+      <id root="2.16.840.1.113883.19.5" extension="planted17"/>
+      <addr use="HP">
+        <state>Oregon</state>
+        <postalCode>972</postalCode>
+      </addr>
+      <telecom value="tel:503-555-0404"/>
+      <patient>
+        <name>
+          <given>Victor</given>
+          <family>Nelson</family>
+        </name>
+        <administrativeGenderCode code="M"/>
+        <birthTime value="1984"/>
+      </patient>
+    </patientRole>
+  </recordTarget>
+  <component>
+    <structuredBody>
+      <component>
+        <section>
+          <code code="11450-4"/>
+          <title>Problems</title>
+        </section>
+      </component>
+      <component>
+        <section>
+          <code code="46240-8"/>
+          <title>Encounters</title>
+        </section>
+      </component>
+    </structuredBody>
+  </component>
+</ClinicalDocument>

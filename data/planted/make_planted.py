@@ -144,14 +144,14 @@ PLANTED = [
              ("birth_date", "1972-09-17", "hipaa_dates", "1972")]),
 
     dict(id="planted13", note="age 90+",
-         doc="2026-11-01", name="Margaret Thatcher", birth="1925-10-13",
+         doc="2026-11-01", name="Margaret Ellery", birth="1925-10-13",
          gender="F", state="California", zip="902",
          expected=[
              ("mrn", "planted13", "hipaa_mrn", "removed"),
-             ("name", "Margaret Thatcher", "hipaa_names", "removed"),
+             ("name", "Margaret Ellery", "hipaa_names", "removed"),
              ("birth_date", "1925-10-13", "hipaa_dates", "removed"),
              ("birth_date", "1925-10-13", "hipaa_age_90", "removed"),
-             ("age", "98", "hipaa_age_90", "90+")]),
+             ("age", "101", "hipaa_age_90", "90+")]),
 
     dict(id="planted14", note="street, city, and ZIP",
          doc="2026-11-01", name="Peter Anderson", birth="1987", gender="M",
@@ -179,7 +179,7 @@ PLANTED = [
          expected=[
              ("mrn", "planted16", "hipaa_mrn", "removed"),
              ("name", "Christopher Hall", "hipaa_names", "removed"),
-             ("birth_date", "1988-01-30", "hipaa_dates", "1988")
+             ("birth_date", "1988-01-30", "hipaa_dates", "1988"),
              ("fax", "714-555-0303", "hipaa_fax", "removed")]),
 
     dict(id="planted17", note="Near-miss: ordinary telephone is not a fax number",
@@ -196,7 +196,8 @@ PLANTED = [
          other_id="PATIENT-48291",
          expected=[
              ("mrn", "planted18", "hipaa_mrn", "removed"),
-             ("name", "Hannah Brooks", "hipaa_names", "removed")]),
+             ("name", "Hannah Brooks", "hipaa_names", "removed"),
+             ("other_id", "PATIENT-48291", "hipaa_other_id", "removed")]),
 
     dict(id="planted19", note="Near-miss: ordinary clinical code is not a other id",
          doc="2026-11-01", name="Samuel Foster", birth="1979", gender="M", state="Maine",

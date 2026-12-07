@@ -32,3 +32,54 @@ p_planted05,name,Pat Lee,hipaa_names,removed,"SSN, extra id, fax, URL, unknown t
 p_planted05,fax,714-555-0199,hipaa_fax,removed,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"
 p_planted05,url,https://patlee.example.com,hipaa_url,removed,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"
 p_planted05,telecom_sip,pat@voip.example,review,,"SSN, extra id, fax, URL, unknown telecom; 3-digit ZIP and birth year already OK"
+p_planted07,mrn,planted07,hipaa_mrn,removed,"birth year, phone and SSN"
+p_planted07,name,George Wilson,hipaa_names,removed,"birth year, phone and SSN"
+p_planted07,birth_date,1978-04-12,hipaa_dates,1978,"birth year, phone and SSN"
+p_planted07,phone,714-555-0202,hipaa_phone,removed,"birth year, phone and SSN"
+p_planted07,ssn,222-33-4444,hipaa_ssn,removed,"birth year, phone and SSN"
+p_planted08,mrn,planted08,hipaa_mrn,removed,"birthday year, email and URL"
+p_planted08,name,Rachel Adams,hipaa_names,removed,"birthday year, email and URL"
+p_planted08,birth_date,1989-08-19,hipaa_dates,1989,"birthday year, email and URL"
+p_planted08,email,rachel.adams@example.org,hipaa_email,removed,"birthday year, email and URL"
+p_planted08,url,https://rachel.adams.org,hipaa_url,removed,"birthday year, email and URL"
+p_planted09,mrn,planted09,hipaa_mrn,removed,Second other id
+p_planted09,name,Clark Kent,hipaa_names,removed,Second other id
+p_planted09,other_id,INS-556677,hipaa_other_id,removed,Second other id
+p_planted10,mrn,planted10,hipaa_mrn,removed,"mrn, name, and birth year"
+p_planted10,name,Angela Martin,hipaa_names,removed,"mrn, name, and birth year"
+p_planted10,birth_date,1991-03-22,hipaa_dates,1991,"mrn, name, and birth year"
+p_planted11,mrn,planted11,hipaa_mrn,removed,Second restricted ZIP prefix (102)
+p_planted11,name,Edward Cullen,hipaa_names,removed,Second restricted ZIP prefix (102)
+p_planted11,zip,10242,hipaa_zip3,000,Second restricted ZIP prefix (102)
+p_planted11,birth_date,1982-06-11,hipaa_dates,1982,Second restricted ZIP prefix (102)
+p_planted12,mrn,planted12,hipaa_mrn,removed,ZIP and birth year
+p_planted12,name,Laura Croft,hipaa_names,removed,ZIP and birth year
+p_planted12,zip,92840,hipaa_zip3,928,ZIP and birth year
+p_planted12,birth_date,1972-09-17,hipaa_dates,1972,ZIP and birth year
+p_planted13,mrn,planted13,hipaa_mrn,removed,age 90+
+p_planted13,name,Margaret Ellery,hipaa_names,removed,age 90+
+p_planted13,birth_date,1925-10-13,hipaa_dates,removed,age 90+
+p_planted13,birth_date,1925-10-13,hipaa_age_90,removed,age 90+
+p_planted13,age,101,hipaa_age_90,90+,age 90+
+p_planted14,mrn,planted14,hipaa_mrn,removed,"street, city, and ZIP"
+p_planted14,name,Peter Anderson,hipaa_names,removed,"street, city, and ZIP"
+p_planted14,street,77 Maple Road,hipaa_geo,removed,"street, city, and ZIP"
+p_planted14,city,Columbus,hipaa_geo,removed,"street, city, and ZIP"
+p_planted14,zip,43004,hipaa_zip3,430,"street, city, and ZIP"
+p_planted15,mrn,planted15,hipaa_mrn,removed,birth year and encounter dates
+p_planted15,name,Natalie Moore,hipaa_names,removed,birth year and encounter dates
+p_planted15,birth_date,1994-10-05,hipaa_dates,1994,birth year and encounter dates
+p_planted15,encounter_date,2025-02-11,hipaa_dates,2025,birth year and encounter dates
+p_planted15,encounter_date,2025-02-18,hipaa_dates,2025,birth year and encounter dates
+p_planted16,mrn,planted16,hipaa_mrn,removed,birth year and fax
+p_planted16,name,Christopher Hall,hipaa_names,removed,birth year and fax
+p_planted16,birth_date,1988-01-30,hipaa_dates,1988,birth year and fax
+p_planted16,fax,714-555-0303,hipaa_fax,removed,birth year and fax
+p_planted17,mrn,planted17,hipaa_mrn,removed,Near-miss: ordinary telephone is not a fax number
+p_planted17,name,Victor Nelson,hipaa_names,removed,Near-miss: ordinary telephone is not a fax number
+p_planted17,phone,503-555-0404,hipaa_phone,removed,Near-miss: ordinary telephone is not a fax number
+p_planted18,mrn,planted18,hipaa_mrn,removed,Near-miss: ordinary identifier is not an SSN
+p_planted18,name,Hannah Brooks,hipaa_names,removed,Near-miss: ordinary identifier is not an SSN
+p_planted18,other_id,PATIENT-48291,hipaa_other_id,removed,Near-miss: ordinary identifier is not an SSN
+p_planted19,mrn,planted19,hipaa_mrn,removed,Near-miss: ordinary clinical code is not a other id
+p_planted19,name,Samuel Foster,hipaa_names,removed,Near-miss: ordinary clinical code is not a other id

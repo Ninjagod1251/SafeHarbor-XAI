@@ -33,6 +33,16 @@ def test_parser_reads_synthea_record():
     assert dict(rec.fields)["zip"] == "95354"
 
 
+def test_parser_reads_other_dated_sections():
+    rec = parse_ccda(ROOT / "tests" / "fixtures" / "synthea_sample.xml")
+    fields = {name for name, _ in rec.fields}
+    assert {"procedure_date", "immunization_date"} <= fields
+    report = check([rec])[0]
+    assert report["review"] == []          # the KB knows every field the parser emits
+    dated = {f["field"] for f in report["findings"] if f["rule"] == "hipaa_dates"}
+    assert {"procedure_date", "immunization_date"} <= dated
+
+
 def test_quotes_survive_the_round_trip():
     rec = Record("p_test", [("name", "Siobhan O'Brien"), ("street", "1 Back\\slash Rd")])
     findings = check([rec])[0]["findings"]

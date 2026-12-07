@@ -39,6 +39,10 @@ identifier(other_id, hipaa_other_id).   % (R) any other unique identifying numbe
 date_field(birth_date).
 date_field(death_date).
 date_field(encounter_date).
+date_field(medication_date).                     % read by the parser since 5e326ce
+date_field(procedure_date).
+date_field(immunization_date).
+date_field(result_date).
 
 % Allowed as-is under Safe Harbor.
 safe_field(state).

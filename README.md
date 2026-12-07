@@ -52,15 +52,15 @@ you change a format.
 ## What's done and what's next
 
 Everything runs end to end today. On the generated sample (1,101 Synthea
-patients) the knowledge base finds 27,022 violations in under 3 seconds. On the 6
-planted records it matches all 33 hand-written answers.
+patients) the knowledge base finds 53,036 violations in about 5 seconds. On the
+19 planted records it matches all 84 hand-written answers.
 
 **Data and evaluation**
-- [ ] Add planted records until every rule has two or more positives and one
+- [x] Add planted records until every rule has two or more positives and one
   near-miss (`data/planted/make_planted.py`). Write the expected answers from
   the regulation, not from the checker's output.
-- [ ] Parse the other dated sections (medications, procedures, immunizations,
-  results). See the TODO in `safeharbor/ccda.py`.
+- [x] Parse the other dated sections (medications, procedures, immunizations,
+  results).
 - [ ] Put the evaluation table on a slide.
 
 **Rules and trace**
