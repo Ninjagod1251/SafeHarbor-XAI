@@ -59,3 +59,115 @@ field(p_planted06, birth_date, '1975').
 field(p_planted06, gender, 'F').
 field(p_planted06, diagnosis, 'Type 2 diabetes').
 field(p_planted06, encounter_date, '2025').
+% p_planted07: planted07.xml
+field(p_planted07, mrn, 'planted07').
+field(p_planted07, ssn, '222-33-4444').
+field(p_planted07, name, 'George Wilson').
+field(p_planted07, state, 'California').
+field(p_planted07, zip, '928').
+field(p_planted07, phone, '714-555-0202').
+field(p_planted07, birth_date, '1978-04-12').
+field(p_planted07, gender, 'M').
+field(p_planted07, age, 48).
+% p_planted08: planted08.xml
+field(p_planted08, mrn, 'planted08').
+field(p_planted08, name, 'Rachel Adams').
+field(p_planted08, state, 'Texas').
+field(p_planted08, zip, '750').
+field(p_planted08, email, 'rachel.adams@example.org').
+field(p_planted08, url, 'https://rachel.adams.org').
+field(p_planted08, birth_date, '1989-08-19').
+field(p_planted08, gender, 'F').
+field(p_planted08, age, 37).
+% p_planted09: planted09.xml
+field(p_planted09, mrn, 'planted09').
+field(p_planted09, other_id, 'INS-556677').
+field(p_planted09, name, 'Clark Kent').
+field(p_planted09, state, 'Florida').
+field(p_planted09, zip, '331').
+field(p_planted09, birth_date, '1965').
+field(p_planted09, gender, 'M').
+% p_planted10: planted10.xml
+field(p_planted10, mrn, 'planted10').
+field(p_planted10, name, 'Angela Martin').
+field(p_planted10, state, 'Nevada').
+field(p_planted10, zip, '895').
+field(p_planted10, birth_date, '1991-03-22').
+field(p_planted10, gender, 'F').
+field(p_planted10, age, 35).
+% p_planted11: planted11.xml
+field(p_planted11, mrn, 'planted11').
+field(p_planted11, name, 'Edward Cullen').
+field(p_planted11, state, 'New York').
+field(p_planted11, zip, '10242').
+field(p_planted11, birth_date, '1982-06-11').
+field(p_planted11, gender, 'M').
+field(p_planted11, age, 44).
+% p_planted12: planted12.xml
+field(p_planted12, mrn, 'planted12').
+field(p_planted12, name, 'Laura Croft').
+field(p_planted12, state, 'California').
+field(p_planted12, zip, '92840').
+field(p_planted12, birth_date, '1972-09-17').
+field(p_planted12, gender, 'F').
+field(p_planted12, age, 54).
+% p_planted13: planted13.xml
+field(p_planted13, mrn, 'planted13').
+field(p_planted13, name, 'Margaret Thatcher').
+field(p_planted13, state, 'California').
+field(p_planted13, zip, '902').
+field(p_planted13, birth_date, '1925-10-13').
+field(p_planted13, gender, 'F').
+field(p_planted13, age, 101).
+% p_planted14: planted14.xml
+field(p_planted14, mrn, 'planted14').
+field(p_planted14, name, 'Peter Anderson').
+field(p_planted14, street, '77 Maple Road').
+field(p_planted14, city, 'Columbus').
+field(p_planted14, state, 'Ohio').
+field(p_planted14, zip, '43004').
+field(p_planted14, birth_date, '1987').
+field(p_planted14, gender, 'M').
+% p_planted15: planted15.xml
+field(p_planted15, mrn, 'planted15').
+field(p_planted15, name, 'Natalie Moore').
+field(p_planted15, state, 'Arizona').
+field(p_planted15, zip, '850').
+field(p_planted15, birth_date, '1994-10-05').
+field(p_planted15, gender, 'F').
+field(p_planted15, age, 32).
+field(p_planted15, encounter_date, '2025-02-11').
+field(p_planted15, encounter_date, '2025-02-18').
+% p_planted16: planted16.xml
+field(p_planted16, mrn, 'planted16').
+field(p_planted16, name, 'Christopher Hall').
+field(p_planted16, state, 'California').
+field(p_planted16, zip, '928').
+field(p_planted16, fax, '714-555-0303').
+field(p_planted16, birth_date, '1988-01-30').
+field(p_planted16, gender, 'M').
+field(p_planted16, age, 38).
+% p_planted17: planted17.xml
+field(p_planted17, mrn, 'planted17').
+field(p_planted17, name, 'Victor Nelson').
+field(p_planted17, state, 'Oregon').
+field(p_planted17, zip, '972').
+field(p_planted17, phone, '503-555-0404').
+field(p_planted17, birth_date, '1984').
+field(p_planted17, gender, 'M').
+% p_planted18: planted18.xml
+field(p_planted18, mrn, 'planted18').
+field(p_planted18, other_id, 'PATIENT-48291').
+field(p_planted18, name, 'Hannah Brooks').
+field(p_planted18, state, 'Utah').
+field(p_planted18, zip, '840').
+field(p_planted18, birth_date, '1993').
+field(p_planted18, gender, 'F').
+% p_planted19: planted19.xml
+field(p_planted19, mrn, 'planted19').
+field(p_planted19, name, 'Samuel Foster').
+field(p_planted19, state, 'Maine').
+field(p_planted19, zip, '041').
+field(p_planted19, birth_date, '1979').
+field(p_planted19, gender, 'M').
+field(p_planted19, diagnosis, 'DX-CLINICAL-7392').

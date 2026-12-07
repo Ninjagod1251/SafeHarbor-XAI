@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ClinicalDocument xmlns="urn:hl7-org:v3">
+  <effectiveTime value="20261101"/>
+  <recordTarget>
+    <patientRole>
+      <id root="2.16.840.1.113883.19.5" extension="planted13"/>
+      <addr use="HP">
+        <state>California</state>
+        <postalCode>902</postalCode>
+      </addr>
+      <patient>
+        <name>
+          <given>Margaret</given>
+          <family>Thatcher</family>
+        </name>
+        <administrativeGenderCode code="F"/>
+        <birthTime value="19251013"/>
+      </patient>
+    </patientRole>
+  </recordTarget>
+  <component>
+    <structuredBody>
+      <component>
+        <section>
+          <code code="11450-4"/>
+          <title>Problems</title>
+        </section>
+      </component>
+      <component>
+        <section>
+          <code code="46240-8"/>
+          <title>Encounters</title>
+        </section>
+      </component>
+    </structuredBody>
+  </component>
+</ClinicalDocument>
