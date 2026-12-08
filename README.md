@@ -35,6 +35,21 @@ python app/server.py                    # API on :5001
 cd app/web && npm install && npm run dev   # dashboard on :5173, talks to the API
 ```
 
+## Run the demo in Docker
+
+Nothing else to install on the laptop: Docker Desktop is enough. The image has
+SWI-Prolog, Python and the built dashboard.
+
+```bash
+git clone https://github.com/Ninjagod1251/SafeHarbor-XAI.git && cd SafeHarbor-XAI
+read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY   # optional: paste the key; it isn't shown or saved
+docker compose up --build               # the first build takes a few minutes
+```
+
+Open http://localhost:5001 and stop with Ctrl+C. The key is passed in when the
+container starts; it is never written into the image or the repo. Without a
+key, explanations use the template.
+
 ## Who owns what
 
 Each owner presents the part they built, so questions in Q&A go to the person
