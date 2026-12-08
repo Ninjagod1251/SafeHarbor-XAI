@@ -1,0 +1,8 @@
+# docker compose up --build, then open http://localhost:5001
+services:
+  demo:
+    build: .
+    ports:
+      - "127.0.0.1:5001:5001"   # reachable from this laptop only
+    environment:
+      - ANTHROPIC_API_KEY       # taken from your shell; unset means template explanations
