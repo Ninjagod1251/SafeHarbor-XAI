@@ -122,7 +122,9 @@ Verification statuses:
 
 - `passed`: structured and numerical checks passed.
 - `failed`: invalid or inconsistent LLM response; template used.
-- `error`: generation or verification failed; template used.
+- `error`: generation or verification failed; template used. The issue
+  names the exception type, e.g. `LLM generation or verification failed
+  (AuthenticationError).`, but not its message; the server log has that.
 - `not_run`: template mode selected without LLM verification.
 
 Prolog remains responsible for compliance decisions and corrections.
