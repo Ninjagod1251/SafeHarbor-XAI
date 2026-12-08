@@ -89,6 +89,30 @@ def test_llm_failure_fallback(monkeypatch):
     assert result["unsupported"] == []
 
 
+def test_llm_error_names_the_error_type(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+
+    class AuthenticationError(Exception):
+        pass
+
+    def rejected_api_call(*args):
+        raise AuthenticationError("invalid x-api-key sk-test-1234")
+
+    monkeypatch.setattr(llm, "_call", rejected_api_call)
+
+    result = llm.explain(FINDING, provider="anthropic")
+
+    issues = " ".join(result["verification"]["issues"])
+
+    assert result["verification"]["status"] == "error"
+    assert result["provider"] == "template (LLM call failed)"
+    assert result["text"] == llm.template(FINDING)
+    assert "AuthenticationError" in issues
+    # The dashboard may be on a projector: the exception message,
+    # which can echo request details, stays in the server log.
+    assert "sk-test-1234" not in issues
+
+
 def test_unfaithful_response_fallback(monkeypatch):
     monkeypatch.setenv("LLM_MODEL", "test-model")
 

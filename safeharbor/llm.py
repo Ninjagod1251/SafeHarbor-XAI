@@ -18,10 +18,13 @@ at numbers (ages, dates, ZIPs); names and words are not checked.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from functools import lru_cache
 from safeharbor.faithfulness import validate_response
+
+log = logging.getLogger(__name__)
 
 SYSTEM = """
 You are an explanation assistant for HIPAA Safe Harbor findings.
@@ -205,11 +208,21 @@ def explain(finding: dict, provider: str | None = None) -> dict:
 
             used = "template (invalid LLM response)"
 
-        except Exception:
+        except Exception as exc:
+
+            # Name the error type (AuthenticationError, NotFoundError,
+            # APIConnectionError, ...) so a failed call can be diagnosed
+            # from the dashboard. The message stays out of the response,
+            # since the dashboard may be on a projector; the server log
+            # gets it in full.
+            log.warning(
+                "LLM call failed: %s: %s", type(exc).__name__, exc
+            )
 
             verification["status"] = "error"
             verification["issues"].append(
-                "LLM generation or verification failed."
+                "LLM generation or verification failed "
+                f"({type(exc).__name__})."
             )
 
             used = "template (LLM call failed)"
